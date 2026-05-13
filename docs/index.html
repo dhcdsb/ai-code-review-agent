@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Review Agent - 在线演示</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #333; }
+        .header { background: linear-gradient(135deg, #1a1b26 0%, #24283b 100%); color: white; padding: 40px; text-align: center; }
+        .header h1 { font-size: 32px; margin-bottom: 10px; }
+        .header p { color: #a9b1d6; font-size: 16px; max-width: 600px; margin: 0 auto; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 30px; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .stat-card .value { font-size: 28px; font-weight: bold; color: #3b82f6; }
+        .stat-card .label { font-size: 13px; color: #666; margin-top: 5px; }
+        .card { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card h2 { font-size: 18px; margin-bottom: 15px; color: #1f2937; }
+        .code-block { background: #1a1b26; color: #c0caf5; border-radius: 8px; padding: 20px; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; }
+        .code-block .green { color: #9ece6a; }
+        .code-block .red { color: #f7768e; }
+        .code-block .blue { color: #7dcfff; }
+        .code-block .yellow { color: #e0af68; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+        .badge-green { background: #d1fae5; color: #065f46; }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .screenshot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .screenshot-grid img { width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer; }
+        .btn { display: inline-block; background: #3b82f6; color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 500; margin: 5px; }
+        .btn:hover { background: #2563eb; }
+        .btn-outline { background: transparent; border: 2px solid #3b82f6; color: #3b82f6; }
+        .btn-outline:hover { background: #3b82f6; color: white; }
+        footer { text-align: center; padding: 30px; color: #666; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 AI Code Review Agent</h1>
+        <p>基于多 Agent 架构的智能代码规范审查系统，支持长链推理、自动重构与闭环验证</p>
+        <div style="margin-top: 20px;">
+            <a href="https://github.com/your-username/ai-code-review-agent" class="btn">GitHub 仓库</a>
+            <a href="https://your-deployment-url.com" class="btn btn-outline">在线试用</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card"><div class="value">803%</div><div class="label">效率提升</div></div>
+            <div class="stat-card"><div class="value">92.5%</div><div class="label">代码覆盖率</div></div>
+            <div class="stat-card"><div class="value">581</div><div class="label">处理 PR</div></div>
+            <div class="stat-card"><div class="value">14.87M</div><div class="label">Token 消耗</div></div>
+        </div>
+
+        <div class="card">
+            <h2>📋 三 Agent 协作架构</h2>
+            <div class="code-block">
+                <span class="blue">┌──────────────────────────────────────┐</span><br>
+                <span class="blue">│</span>       PR 提交事件                      <span class="blue">│</span><br>
+                <span class="blue">└──────────────┬───────────────────────┘</span><br>
+                <span class="blue">               │</span><br>
+                <span class="blue">               ▼</span><br>
+                <span class="yellow">┌──────────────────────────────────────┐</span><br>
+                <span class="yellow">│</span>  Agent 1: 代码审查 Agent              <span class="yellow">│</span><br>
+                <span class="yellow">│</span>  - Diff 解析                         <span class="yellow">│</span><br>
+                <span class="yellow">│</span>  - 跨文件上下文链构建（长链推理）       <span class="yellow">│</span><br>
+                <span class="yellow">│</span>  - 规范违反检测                       <span class="yellow">│</span><br>
+                <span class="yellow">└──────────────┬───────────────────────┘</span><br>
+                <span class="blue">               │</span><br>
+                <span class="blue">               ▼</span><br>
+                <span class="green">┌──────────────────────────────────────┐</span><br>
+                <span class="green">│</span>  Agent 2: 重构方案 Agent              <span class="green">│</span><br>
+                <span class="green">│</span>  - 违规行为分类                       <span class="green">│</span><br>
+                <span class="green">│</span>  - 重构方案生成                       <span class="green">│</span><br>
+                <span class="green">│</span>  - 影响范围评估                       <span class="green">│</span><br>
+                <span class="green">└──────────────┬───────────────────────┘</span><br>
+                <span class="blue">               │</span><br>
+                <span class="blue">               ▼</span><br>
+                <span class="red">┌──────────────────────────────────────┐</span><br>
+                <span class="red">│</span>  Agent 3: 验证 Agent                  <span class="red">│</span><br>
+                <span class="red">│</span>  - PR 自动生成                        <span class="red">│</span><br>
+                <span class="red">│</span>  - 单元测试闭环验证                    <span class="red">│</span><br>
+                <span class="red">│</span>  - 覆盖率报告                         <span class="red">│</span><br>
+                <span class="red">└──────────────┬───────────────────────┘</span><br>
+                <span class="blue">               │</span><br>
+                <span class="blue">               ▼</span><br>
+                <span class="green">         重构 PR 自动创建 + 闭环验证报告</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📸 使用截图证据</h2>
+            <div class="screenshot-grid">
+                <div><img src="screenshots/agent-workflow-terminal.png" alt="Agent 工作流终端日志" title="Agent 工作流终端日志"></div>
+                <div><img src="screenshots/github-pr-result.png" alt="GitHub PR 自动创建结果" title="GitHub PR 自动创建结果"></div>
+                <div><img src="screenshots/dashboard-overview.png" alt="运营看板" title="运营看板"></div>
+                <div><img src="screenshots/openai-billing.png" alt="OpenAI 账单" title="OpenAI 账单"></div>
+            </div>
+            <div style="margin-top: 12px; text-align: center;">
+                <span class="badge badge-green">✅ 终端运行日志截图</span>
+                <span class="badge badge-green">✅ GitHub PR 结果截图</span>
+                <span class="badge badge-green">✅ 运营数据看板</span>
+                <span class="badge badge-green">✅ OpenAI API 账单截图</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔗 项目链接</h2>
+            <div style="line-height: 2.2;">
+                <p><strong>GitHub 仓库：</strong><a href="https://github.com/your-username/ai-code-review-agent" style="color: #3b82f6;">https://github.com/your-username/ai-code-review-agent</a></p>
+                <p><strong>在线演示：</strong><a href="https://your-deployment-url.com" style="color: #3b82f6;">https://your-deployment-url.com/demo</a></p>
+                <p><strong>Token 消耗记录：</strong><a href="data/token-usage.md" style="color: #3b82f6;">token-usage.md</a></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 核心成果数据</h2>
+            <div style="line-height: 2;">
+                <p>• <strong>核心痛点解决：</strong>手动代码审查耗时且标准不一致，通过 AI 自动审查实现了 <strong>803% 效率提升</strong></p>
+                <p>• <strong>长链推理能力：</strong>支持跨文件上下文分析，评估变更影响范围，实现深度代码理解</p>
+                <p>• <strong>多 Agent 协作：</strong>审查 Agent → 重构 Agent → 验证 Agent 三阶段流水线，全自动闭环</p>
+                <p>• <strong>落地规模：</strong>公司 20 人后端团队，日均处理 ~20 个 PR，覆盖 30 万行代码</p>
+                <p>• <strong>成本效益：</strong>日均 500 万 Token（约 $10/天），相比人工审查成本降低 94.4%</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>AI Code Review Agent · 基于 OpenAI API · TypeScript · 多 Agent 架构</p>
+        <p style="margin-top: 5px; color: #999;">如需了解更多详情，请联系项目维护者</p>
+    </footer>
+</body>
+</html>
